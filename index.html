@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>mengungkapkan💖</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- LOVE ANIMATION -->
+<div class="hearts"></div>
+
+<!-- MUSIC -->
+<audio id="music" autoplay loop>
+    <source src="ed.mp3" type="mpeg">
+</audio>
+
+<div class="container">
+    <!-- FOTO -->
+    <div class="photo-frame">
+        <img src="fotbar.jpeg" alt="Her Photo">
+    </div>
+
+    <!-- TYPING TEXT -->
+    <h1 id="typing"></h1>
+
+    <button id="openBtn">Klik untuk mengetahui</button>
+
+    <div class="question" id="questionBox">
+        <h1>Do you want to be my girlfriend? 💖</h1>
+        <div class="btn-group">
+            <button class="yes" onclick="yesAnswer()">Yesss 💘</button>
+            <button class="no" id="noBtn">Noooo 😅</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+<script>
+const openBtn = document.getElementById("openBtn");
+const questionBox = document.getElementById("questionBox");
+const noBtn = document.getElementById("noBtn");
+const heartsContainer = document.querySelector(".hearts");
+const typingEl = document.getElementById("typing");
+
+/* TYPING ANIMATION */
+const text = "haii..aku mau menanyakan sesuatu nihh💕";
+let index = 0;
+
+function typingEffect() {
+    if (index < text.length) {
+        typingEl.textContent += text.charAt(index);
+        index++;
+        setTimeout(typingEffect, 80);
+    }
+}
+typingEffect();
+
+/* OPEN QUESTION */
+openBtn.addEventListener("click", () => {
+    openBtn.style.display = "none";
+    questionBox.style.display = "block";
+});
+
+/* NO BUTTON KABUR */
+noBtn.addEventListener("touchstart", moveNo);
+noBtn.addEventListener("mouseover", moveNo);
+
+function moveNo() {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+/* YES */
+function yesAnswer() {
+    document.body.innerHTML = `
+        <div style="
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            flex-direction:column;
+            background:linear-gradient(135deg,#ff5fa2,#ff87c7);
+            color:white;
+            text-align:center;
+            padding:20px;
+        ">
+            <h1 style="font-size:2.5rem;">makasihhh ya sudah ngejawabb</h1>
+            <h2 style="margin-top:15px;">aku harap kedepannya kita bisa terus bersama 😳✨</h2>
+        </div>
+    `;
+}
+
+/* LOVE GENERATOR */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 15 + 15 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+    heartsContainer.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(createHeart, 300);
+</script>
